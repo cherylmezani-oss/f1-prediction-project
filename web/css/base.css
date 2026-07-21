@@ -1,0 +1,76 @@
+/* ============================================
+   RESET
+   On neutralise les styles par défaut du navigateur
+   pour repartir d'une base prévisible et cohérente
+============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* box-sizing: border-box = les paddings/bordures sont INCLUS
+     dans la largeur d'un élément, pas ajoutés par-dessus.
+     Sans ça, les calculs de largeur deviennent un cauchemar. */
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Un clic sur un lien d'ancre (#predict) scrolle en douceur
+     au lieu de sauter brutalement */
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  /* Meilleur rendu des polices sur écrans Mac/certains navigateurs */
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  /* Une image ne dépasse jamais son conteneur, et n'a pas
+     d'espace fantôme en dessous (comportement par défaut bizarre des <img>) */
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  /* Les liens héritent de la couleur du texte parent plutôt
+     que le bleu/souligné par défaut du navigateur */
+}
+
+ul {
+  list-style: none;
+  /* On enlève les puces par défaut - on gère la présentation nous-mêmes */
+}
+
+button, input {
+  font-family: inherit;
+  font-size: inherit;
+  border: none;
+  outline: none;
+  background: none;
+  /* Les champs de formulaire n'héritent PAS de la police du site
+     par défaut dans la plupart des navigateurs - on force ça ici */
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.hidden {
+  display: none !important;
+  /* Classe utilitaire réutilisée dans tout le site (JS l'ajoute/l'enlève) */
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  /* Classe qu'on va réutiliser pour centrer le contenu de chaque
+     section avec une largeur max, plutôt que de répéter ces 3 lignes partout */
+}

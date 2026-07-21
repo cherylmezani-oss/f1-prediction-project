@@ -1,0 +1,460 @@
+/* ============================================
+   NAVBAR
+   Fixe en haut de l'écran, toujours visible au scroll
+============================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) var(--space-lg);
+  background-color: rgba(13, 13, 15, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar__logo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
+.navbar__logo span {
+  color: var(--color-accent);
+}
+
+.navbar__links {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.navbar__links a {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+}
+
+.navbar__links a:hover {
+  color: var(--color-text);
+}
+/* ============================================
+   HERO
+   Premier écran, doit occuper une grande partie
+   de la hauteur pour créer un impact immédiat
+============================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding: 0 var(--space-lg);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__content {
+  flex: 1;
+  max-width: 640px;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-sm);
+}
+
+.hero__title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: var(--space-md);
+}
+
+.hero__subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  margin-bottom: var(--space-lg);
+  max-width: 520px;
+}
+
+.hero__visual {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: 400px;
+}
+
+/* Élément décoratif : une ligne diagonale façon "ligne de départ"
+   C'est la "signature visuelle" du site */
+.hero__track-line {
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--color-accent), transparent);
+  transform: rotate(20deg);
+  box-shadow: var(--shadow-glow);
+}
+
+/* RESPONSIVE : sur petit écran, le hero passe en colonne */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    padding-top: 8rem;
+  }
+  .hero__content {
+    max-width: 100%;
+  }
+  .hero__subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+/* ============================================
+   SECTIONS GÉNÉRIQUES
+============================================ */
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-lg);
+}
+
+.section__header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto var(--space-xl) auto;
+}
+
+.section__eyebrow {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-xs);
+}
+
+.section__title {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+.section__intro {
+  color: var(--color-text-muted);
+  margin-top: var(--space-sm);
+}
+
+/* Grille de cartes - s'adapte automatiquement au nombre de colonnes possibles */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-md);
+}
+
+/* Grille de badges */
+.badge-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+/* ============================================
+   SECTION PRÉDICTION
+============================================ */
+.predict-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.predict-form {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.predict-result {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.predict-result__empty {
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.predict-result__empty i {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-sm);
+  color: var(--color-border);
+}
+
+.predict-result__content {
+  width: 100%;
+}
+
+/* Cartes de résultat individuelles (Top10 / Podium / Victoire) */
+.result-card {
+  margin-bottom: var(--space-md);
+}
+
+.result-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.result-card__header i {
+  color: var(--color-accent);
+}
+
+.result-card__value {
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+}
+
+.result-card__bar {
+  height: 8px;
+  background-color: var(--color-bg);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.result-card__bar-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--color-accent);
+  border-radius: 999px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  /* width démarre à 0 et sera animée en JS - transition sur 1s
+     donne l'effet de "remplissage" de la jauge */
+}
+
+.result-disclaimer {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+@media (max-width: 900px) {
+  .predict-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ============================================
+   SECTION PRÉDICTION
+============================================ */
+.predict-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.predict-form {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.predict-result {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.predict-result__empty {
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.predict-result__empty i {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-sm);
+  color: var(--color-border);
+}
+
+.predict-result__content {
+  width: 100%;
+}
+
+/* Cartes de résultat individuelles (Top10 / Podium / Victoire) */
+.result-card {
+  margin-bottom: var(--space-md);
+}
+
+.result-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.result-card__header i {
+  color: var(--color-accent);
+}
+
+.result-card__value {
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+}
+
+.result-card__bar {
+  height: 8px;
+  background-color: var(--color-bg);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.result-card__bar-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--color-accent);
+  border-radius: 999px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  /* width démarre à 0 et sera animée en JS - transition sur 1s
+     donne l'effet de "remplissage" de la jauge */
+}
+
+.result-disclaimer {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+@media (max-width: 900px) {
+  .predict-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ============================================
+   EXPLICABILITÉ
+============================================ */
+.explain-panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.explain-panel__placeholder {
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.explain-panel__placeholder i {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-sm);
+  color: var(--color-border);
+}
+
+.explain-bars {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.explain-bar {
+  display: grid;
+  grid-template-columns: 160px 1fr 60px;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.explain-bar__label {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.explain-bar__track {
+  height: 10px;
+  background-color: var(--color-bg);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.explain-bar__fill {
+  height: 100%;
+  background-color: var(--color-accent);
+  border-radius: 999px;
+  transition: width 0.8s ease;
+}
+
+.explain-bar__impact {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+/* ============================================
+   FOOTER
+============================================ */
+.footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-lg);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.footer__links {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  margin: var(--space-sm) 0;
+}
+
+.footer__links a {
+  transition: color var(--transition-fast);
+}
+
+.footer__links a:hover {
+  color: var(--color-accent);
+}
+
+.footer__copyright {
+  font-size: 0.85rem;
+  margin-top: var(--space-sm);
+}

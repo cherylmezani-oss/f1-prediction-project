@@ -1,0 +1,60 @@
+:root {
+  /* ============================================
+     COULEURS
+     Palette F1 : noir asphalte, blanc cassé, rouge signal
+  ============================================ */
+  --color-bg: #0D0D0F;
+  --color-surface: #18191D;
+  --color-surface-light: #212226;
+  --color-border: #2A2C32;
+
+  --color-text: #F5F5F7;
+  --color-text-muted: #9A9CA5;
+
+  --color-accent: #E10600;
+  --color-accent-dark: #A80500;
+  --color-accent-glow: rgba(225, 6, 0, 0.25);
+
+  --color-success: #2ECC71;
+  --color-warning: #F5A623;
+
+  /* ============================================
+     TYPOGRAPHIE
+  ============================================ */
+  --font-display: 'Titillium Web', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* ============================================
+     ESPACEMENTS
+     Échelle cohérente plutôt que des valeurs au hasard
+  ============================================ */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 3rem;
+  --space-xl: 6rem;
+  --space-2xl: 10rem;
+
+  /* ============================================
+     RAYONS & OMBRES
+  ============================================ */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 32px var(--color-accent-glow);
+
+  /* ============================================
+     TRANSITIONS
+  ============================================ */
+  --transition-fast: 0.2s ease;
+  --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ============================================
+     LAYOUT
+  ============================================ */
+  --max-width: 1200px;
+}

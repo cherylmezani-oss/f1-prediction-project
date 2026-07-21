@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F1 Race Predictor — Prédiction de résultats par Machine Learning</title>
+
+  <!-- Google Fonts : Titillium Web (titres), Inter (texte), JetBrains Mono (chiffres) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome pour les icônes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+
+  <!-- ============================================
+       NAVIGATION
+       Fixe en haut, permet de naviguer entre sections
+       via des ancres (#hero, #predict, etc.)
+  ============================================ -->
+  <nav class="navbar">
+    <div class="navbar__logo">F1<span>PREDICTOR</span></div>
+    <ul class="navbar__links">
+      <li><a href="#about">Projet</a></li>
+      <li><a href="#predict">Prédiction</a></li>
+      <li><a href="#explain">Explicabilité</a></li>
+      <li><a href="#tech">Technologies</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============================================
+       1. HERO SECTION
+       Premier écran vu par le visiteur — doit donner
+       envie de scroller et résumer le projet en une phrase
+  ============================================ -->
+  <header class="hero" id="hero">
+    <div class="hero__content">
+      <p class="hero__eyebrow">MACHINE LEARNING · FORMULA 1</p>
+      <h1 class="hero__title">Prédire la course<br>avant qu'elle ne commence.</h1>
+      <p class="hero__subtitle">
+        Un modèle de Machine Learning entraîné sur 15 ans de données F1
+        pour estimer, avant le départ, la probabilité qu'un pilote
+        termine dans le Top 10, sur le podium, ou en tête.
+      </p>
+      <a href="#predict" class="btn btn--primary">
+        Tester le modèle <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+    <div class="hero__visual" aria-hidden="true">
+      <!-- Élément visuel décoratif, rempli en CSS (pas d'image externe pour l'instant) -->
+      <div class="hero__track-line"></div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       2. PRÉSENTATION DU PROJET
+       Objectif, données, algorithmes, résultats — en cartes
+  ============================================ -->
+  <section class="section" id="about">
+    <div class="section__header">
+      <p class="section__eyebrow">LE PROJET</p>
+      <h2 class="section__title">De la donnée brute à la prédiction</h2>
+    </div>
+
+    <div class="card-grid">
+      <article class="card">
+        <i class="fa-solid fa-bullseye card__icon"></i>
+        <h3>Objectif</h3>
+        <p>Estimer la probabilité qu'un pilote termine dans le Top 10, sur le podium, ou remporte la course, à partir de sa position de départ et de sa forme récente.</p>
+      </article>
+
+      <article class="card">
+        <i class="fa-solid fa-database card__icon"></i>
+        <h3>Données</h3>
+        <p>Formula 1 World Championship (1950–2024) : plus de 26 000 résultats de courses, filtrés sur l'ère moderne (2010–2024) pour un signal plus cohérent.</p>
+      </article>
+
+      <article class="card">
+        <i class="fa-solid fa-diagram-project card__icon"></i>
+        <h3>Algorithmes</h3>
+        <p>Régression linéaire en baseline, puis modèles de classification (régression logistique, Random Forest) comparés rigoureusement sur 3 cibles distinctes.</p>
+      </article>
+
+      <article class="card">
+        <i class="fa-solid fa-chart-line card__icon"></i>
+        <h3>Résultats</h3>
+        <p>Jusqu'à 83% d'accuracy sur la prédiction Top 10, avec un gain de +26 points par rapport à une baseline naïve — validé par une analyse SHAP.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================
+       3. SECTION DE PRÉDICTION
+       Le cœur du site : formulaire + résultat
+  ============================================ -->
+  <section class="section section--predict" id="predict">
+    <div class="section__header">
+      <p class="section__eyebrow">SIMULATION EN DIRECT</p>
+      <h2 class="section__title">Teste le modèle</h2>
+    </div>
+
+    <div class="predict-grid">
+
+      <!-- Formulaire -->
+      <form class="predict-form" id="predictForm">
+        <div class="form-field">
+          <label for="grid">Position de départ (grid)</label>
+          <input type="number" id="grid" name="grid" min="1" max="24" value="1" required>
+        </div>
+
+        <div class="form-field">
+          <label for="driverAge">Âge du pilote</label>
+          <input type="number" id="driverAge" name="driverAge" min="17" max="50" value="27" required>
+        </div>
+
+        <div class="form-field">
+          <label for="driverForm">Forme récente du pilote</label>
+          <input type="number" id="driverForm" name="driverForm" min="0" max="26" step="0.1" value="10" required>
+          <span class="form-hint">Points moyens sur les 5 dernières courses</span>
+        </div>
+
+        <div class="form-field">
+          <label for="constructorForm">Forme récente de l'écurie</label>
+          <input type="number" id="constructorForm" name="constructorForm" min="0" max="45" step="0.1" value="10" required>
+          <span class="form-hint">Points moyens sur les 5 dernières courses</span>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full">
+          <i class="fa-solid fa-flag-checkered"></i> Prédire
+        </button>
+      </form>
+
+      <!-- Résultat -->
+      <div class="predict-result" id="predictResult">
+        <div class="predict-result__empty" id="resultEmpty">
+          <i class="fa-solid fa-gauge-high"></i>
+          <p>Renseigne les paramètres et lance une prédiction pour voir les résultats ici.</p>
+        </div>
+
+        <div class="predict-result__content hidden" id="resultContent">
+          <div class="result-card" data-metric="top10">
+            <div class="result-card__header">
+              <i class="fa-solid fa-ranking-star"></i>
+              <span>Top 10</span>
+            </div>
+            <div class="result-card__value" id="valueTop10">—</div>
+            <div class="result-card__bar"><div class="result-card__bar-fill" id="barTop10"></div></div>
+          </div>
+
+          <div class="result-card" data-metric="podium">
+            <div class="result-card__header">
+              <i class="fa-solid fa-trophy"></i>
+              <span>Podium</span>
+            </div>
+            <div class="result-card__value" id="valuePodium">—</div>
+            <div class="result-card__bar"><div class="result-card__bar-fill" id="barPodium"></div></div>
+          </div>
+
+          <div class="result-card" data-metric="winner">
+            <div class="result-card__header">
+              <i class="fa-solid fa-medal"></i>
+              <span>Victoire</span>
+            </div>
+            <div class="result-card__value" id="valueWinner">—</div>
+            <div class="result-card__bar"><div class="result-card__bar-fill" id="barWinner"></div></div>
+          </div>
+
+          <p class="result-disclaimer" id="winnerDisclaimer">
+            <i class="fa-solid fa-circle-info"></i>
+            L'estimation "Victoire" est la moins fiable des trois (classe rare dans les données).
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================
+       4. EXPLICABILITÉ (SHAP)
+       Zone prête à afficher les explications, pas encore connectée
+  ============================================ -->
+  <section class="section" id="explain">
+    <div class="section__header">
+      <p class="section__eyebrow">EXPLICABILITÉ</p>
+      <h2 class="section__title">Pourquoi cette prédiction ?</h2>
+      <p class="section__intro">
+        Chaque prédiction peut être décomposée : quelles variables ont poussé
+        le résultat vers le haut, lesquelles l'ont tiré vers le bas.
+      </p>
+    </div>
+
+    <div class="explain-panel">
+      <div class="explain-panel__placeholder" id="explainPlaceholder">
+        <i class="fa-solid fa-diagram-project"></i>
+        <p>Lance une prédiction pour voir l'analyse détaillée des variables.</p>
+      </div>
+
+      <!-- Structure prête, remplie dynamiquement plus tard via SHAP -->
+      <div class="explain-bars hidden" id="explainBars">
+        <div class="explain-bar" data-feature="grid">
+          <span class="explain-bar__label">Position de départ</span>
+          <div class="explain-bar__track"><div class="explain-bar__fill"></div></div>
+          <span class="explain-bar__impact">—</span>
+        </div>
+        <div class="explain-bar" data-feature="driverForm">
+          <span class="explain-bar__label">Forme du pilote</span>
+          <div class="explain-bar__track"><div class="explain-bar__fill"></div></div>
+          <span class="explain-bar__impact">—</span>
+        </div>
+        <div class="explain-bar" data-feature="constructorForm">
+          <span class="explain-bar__label">Forme de l'écurie</span>
+          <div class="explain-bar__track"><div class="explain-bar__fill"></div></div>
+          <span class="explain-bar__impact">—</span>
+        </div>
+        <div class="explain-bar" data-feature="age">
+          <span class="explain-bar__label">Âge du pilote</span>
+          <div class="explain-bar__track"><div class="explain-bar__fill"></div></div>
+          <span class="explain-bar__impact">—</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       5. À PROPOS / TECHNOLOGIES
+  ============================================ -->
+  <section class="section" id="tech">
+    <div class="section__header">
+      <p class="section__eyebrow">SOUS LE CAPOT</p>
+      <h2 class="section__title">Technologies utilisées</h2>
+    </div>
+
+    <div class="badge-grid">
+      <span class="badge"><i class="fa-brands fa-python"></i> Python</span>
+      <span class="badge"><i class="fa-solid fa-bolt"></i> FastAPI</span>
+      <span class="badge"><i class="fa-solid fa-robot"></i> Scikit-Learn</span>
+      <span class="badge"><i class="fa-solid fa-tree"></i> Random Forest</span>
+      <span class="badge"><i class="fa-solid fa-magnifying-glass-chart"></i> SHAP</span>
+      <span class="badge"><i class="fa-brands fa-html5"></i> HTML5</span>
+      <span class="badge"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+      <span class="badge"><i class="fa-brands fa-js"></i> JavaScript</span>
+    </div>
+  </section>
+
+  <!-- ============================================
+       6. FOOTER
+  ============================================ -->
+  <footer class="footer">
+    <p>Ton Nom — Projet personnel Machine Learning</p>
+    <div class="footer__links">
+      <a href="https://github.com/TON-USERNAME" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+      <a href="https://linkedin.com/in/TON-PROFIL" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+    </div>
+    <p class="footer__copyright">© 2026 — Tous droits réservés</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

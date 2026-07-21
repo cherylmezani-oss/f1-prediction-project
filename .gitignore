@@ -1,0 +1,15 @@
+# Environnements virtuels Python
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Données brutes (trop volumineuses pour GitHub)
+data/raw/*.csv
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
